@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>필사 편지</title>
+  <meta name="description" content="마음에 남은 문장을 옮겨 적고, 그 문장으로 마음을 전하는 필사 편지 서비스">
+  <meta name="theme-color" content="#FAF5EA">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%236A4F36'/%3E%3Cpath d='M8 11h16v11H8z' fill='none' stroke='%23FAF5EA' stroke-width='1.8'/%3E%3Cpath d='M8 11l8 6 8-6' fill='none' stroke='%23FAF5EA' stroke-width='1.8'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- 상단 헤더 (PC에서는 메뉴도 함께 보입니다) -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#/home" aria-label="필사 편지 홈">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <rect x="3" y="7" width="26" height="18" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/>
+          <path d="M3.8 8.5L16 18l12.2-9.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-ko">필사 편지</span>
+          <span class="brand-en">PILSA LETTER</span>
+        </span>
+      </a>
+      <nav class="top-nav" aria-label="주 메뉴">
+        <a href="#/home" data-nav="home">홈</a>
+        <a href="#/passages" data-nav="passages">구절 수집함</a>
+        <a href="#/letters" data-nav="letters">편지 보관함</a>
+        <a href="#/backup" data-nav="backup">백업</a>
+        <a href="#/letter/new" class="nav-cta" data-nav="write">편지 쓰기</a>
+      </nav>
+    </div>
+  </header>
+
+  <div id="storage-warning" class="storage-warning" hidden>
+    이 브라우저에서는 저장 기능을 쓸 수 없어요. (사생활 보호 모드이거나 저장이 차단된 상태일 수 있어요.) 지금 쓴 내용은 창을 닫으면 사라집니다.
+  </div>
+
+  <!-- 화면이 그려지는 곳 -->
+  <main id="app" tabindex="-1"></main>
+
+  <footer class="site-footer">
+    <p>필사 편지 · 모든 기록은 이 기기의 브라우저에만 저장돼요</p>
+  </footer>
+
+  <!-- 스마트폰 하단 탭 -->
+  <nav class="tab-bar" aria-label="하단 메뉴">
+    <a href="#/home" data-nav="home">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11.2 12 4l8.5 7.2"/><path d="M5.5 10v9.5h13V10"/></svg>
+      <span>홈</span>
+    </a>
+    <a href="#/passages" data-nav="passages">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M9 8.5h6M9 12h6"/></svg>
+      <span>구절</span>
+    </a>
+    <a href="#/letter/new" class="tab-write" data-nav="write">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 19.5l1-4.2L16.8 4l3.2 3.2L8.7 18.5z"/><path d="M14.6 6.2l3.2 3.2"/></svg>
+      <span>편지 쓰기</span>
+    </a>
+    <a href="#/letters" data-nav="letters">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="M4 7l8 6.2L20 7"/></svg>
+      <span>보관함</span>
+    </a>
+    <a href="#/backup" data-nav="backup">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="4.5" rx="1"/><path d="M5.5 9v10h13V9"/><path d="M10 13h4"/></svg>
+      <span>백업</span>
+    </a>
+  </nav>
+
+  <div id="modal-root"></div>
+  <div id="toast-root" aria-live="polite"></div>
+
+  <!-- 기본 제공 문학 구절 (직접 채워 넣는 파일) -->
+  <script src="data/builtin-passages.js"></script>
+  <!-- 기능별 스크립트: 아래 순서를 지켜 주세요 -->
+  <script src="js/storage.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/passages.js"></script>
+  <script src="js/letters.js"></script>
+  <script src="js/card.js"></script>
+  <script src="js/backup.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

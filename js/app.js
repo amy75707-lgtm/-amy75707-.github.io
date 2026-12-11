@@ -28,7 +28,6 @@
     app.innerHTML = '<div class="home-root">' +
       '<section class="hero"><div class="container hero-inner">' +
       '<div class="hero-copy">' +
-      '<p class="eyebrow">PILSA LETTER</p>' +
       '<h1 class="hero-title">마음에 남은 문장을<br>옮겨 적고,<br>그 문장으로 마음을 전해봐요</h1>' +
       '<p class="hero-lead">좋아하는 문학 구절을 직접 필사해 모아 두었다가,<br class="pc-br"> 소중한 사람에게 보내는 편지의 P.S.로 건네 보세요.</p>' +
       '<div class="hero-actions"><a class="btn btn-primary btn-lg" href="#/passage/new">구절 필사하기</a>' +

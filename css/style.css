@@ -80,8 +80,6 @@ main { min-height: 60vh; padding-bottom: 40px; }
 .brand-mark { width: 28px; height: 28px; color: var(--brown); }
 .brand-text { display: flex; flex-direction: column; line-height: 1.15; }
 .brand-ko { font-size: 18px; font-weight: bold; letter-spacing: .18em; }
-.brand-en { font-family: var(--sans); font-size: 9px; letter-spacing: .32em; color: var(--muted); margin-top: 3px; }
-
 .top-nav { display: none; align-items: center; gap: 4px; font-family: var(--sans); font-size: 14px; }
 .top-nav a { padding: 8px 14px; border-radius: 999px; color: var(--brown); transition: background .2s; }
 .top-nav a:hover { background: var(--beige); }
@@ -258,7 +256,23 @@ input[type="date"].input { font-family: var(--sans); min-height: 48px; }
   background: var(--paper); border: 1px solid var(--line); border-left: 4px solid var(--c, var(--beige-d));
   border-radius: 4px 12px 12px 4px; box-shadow: var(--shadow);
 }
-.passage-card::before { content: '“'; position: absolute; right: 16px; top: 2px; font-size: 54px; line-height: 1; color: var(--beige-d); }
+/* 종이 책갈피: 책장 위쪽에서 살짝 나와 카드 위에 꽂힌 모양 (끝은 반듯한 직사각형, 색은 분류색 --c) */
+.passage-card::before {
+  content: ''; position: absolute; top: -7px; right: 22px; width: 18px; height: 58px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .2) 0%, rgba(255, 255, 255, 0) 45%, rgba(60, 40, 20, .06) 100%), var(--c, var(--beige-d));
+  border-radius: 0;
+  box-shadow: 1px 3px 5px -2px rgba(70, 48, 26, .45), inset 0 0 0 1px rgba(255, 255, 255, .14);
+  pointer-events: none;
+}
+.passage-card::after {
+  content: ''; position: absolute; top: -3px; right: 25px; width: 12px; height: 48px;
+  border: 1px dashed rgba(255, 255, 255, .6); border-top: 0; border-radius: 0;
+  pointer-events: none;
+}
+@media (min-width: 768px) {
+  .passage-card::before { right: 26px; width: 20px; height: 66px; }
+  .passage-card::after { right: 29px; width: 14px; height: 56px; }
+}
 .passage-top { margin-bottom: 12px; }
 .passage-text { margin: 0; font-size: 17px; line-height: 1.95; white-space: pre-wrap; color: var(--ink); }
 .passage-meta { margin-top: 14px; font-size: 14px; color: var(--brown); display: flex; flex-wrap: wrap; gap: 2px 10px; }
